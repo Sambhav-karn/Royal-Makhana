@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --royal-green: #0B3D2E;
+  --royal-gold: #C9A24B;
+  --royal-ivory: #F8F4EA;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  /* Native smooth scrolling — no JS library required */
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #F8F4EA;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #C9A24B, #9A7A2E);
+  border-radius: 8px;
+}
+
+/* Gold shimmer — only on demand via .gold-text class */
+@keyframes shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(120deg, #E6C97A, #C9A24B, #9A7A2E, #E6C97A);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4s linear infinite;
+    /* Promote to its own compositor layer so shimmer doesn't affect layout */
+    will-change: background-position;
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(201, 162, 75, 0.25);
+  }
+  .section-pad {
+    @apply px-6 md:px-12 lg:px-20 py-20 md:py-28;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-medium tracking-wide transition-all duration-300;
+    background: linear-gradient(120deg, #E6C97A, #C9A24B);
+    color: #0B3D2E;
+    box-shadow: 0 8px 30px rgba(201, 162, 75, 0.25);
+    /* Use transform for hover lift so it stays on the compositor */
+    will-change: transform;
+  }
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(201, 162, 75, 0.4);
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-medium tracking-wide transition-all duration-300 border;
+    border-color: rgba(201, 162, 75, 0.5);
+    color: #E6C97A;
+    will-change: transform;
+  }
+  .btn-outline:hover {
+    background: rgba(201, 162, 75, 0.1);
+    border-color: #C9A24B;
+    transform: translateY(-2px);
+  }
+  /* GPU layer for hero slides to prevent layout during cross-fade */
+  .hero-slide {
+    will-change: opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  /* Floating animation — pure CSS so JS stays out of it */
+  .float-card {
+    animation: floaty 6s ease-in-out infinite;
+    will-change: transform;
+  }
+  .float-card-slow {
+    animation: floaty 8s ease-in-out infinite 1s;
+    will-change: transform;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
