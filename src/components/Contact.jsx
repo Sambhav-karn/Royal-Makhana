@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MessageCircle, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MessageCircle, MapPin, Send, CheckCircle2, FileText } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 
 export default function Contact() {
@@ -122,7 +122,8 @@ export default function Contact() {
             <ContactCard icon={<MessageCircle size={20} />} title="WhatsApp" value="+91 95223 00022" href="https://wa.me/919522300022" accent />
             <ContactCard icon={<Phone size={20} />} title="Call Now" value="+91 95223 00022" href="tel:+919522300022" />
             <ContactCard icon={<Mail size={20} />} title="Email" value="rsg@royl-makhana.com" href="mailto:rsg@royl-makhana.com" />
-            {/* <ContactCard icon={<MapPin size={20} />} title="Location" value="Makhana Belt, Bihar, India" href="https://maps.google.com" /> */}
+            <ContactCard icon={<MapPin size={20} />} title="Location" value="GX75+R3P, Bhimnagar - Bathnaha Rd, Bhimnagar, Bihar 854338, India" href="https://www.google.com/maps/place/Bhimnagar+-+Bathnaha+Rd,+Bihar+854338/@26.5146,86.9576,817m/data=!3m1!1e3!4m6!3m5!1s0x39ef03bb33ece2af:0x1b77c3a1c73c7500!8m2!3d26.5146316!4d86.9562941!16s%2Fg%2F1ptzm0yhy?hl=en&entry=ttu&g_ep=EgoyMDI2MDgxNy4wIKXMDSoASAFQAw%3D%3D" />
+            <ContactCard icon={<FileText size={20} />} title="GSTIN" value="07DNTPR2323N1ZA" href="#" />
           </motion.div>
         </div>
       </div>
