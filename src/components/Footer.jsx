@@ -1,8 +1,9 @@
 import { Instagram, Facebook, Twitter, Youtube, Linkedin } from 'lucide-react';
 
-function scrollTo(href) {
-  const el = document.querySelector(href);
-  if (el) el.scrollIntoView({ behavior: 'smooth' });
+function navigateTo(href) {
+  window.history.pushState({}, '', href);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 export default function Footer() {
@@ -47,15 +48,14 @@ export default function Footer() {
             <h4 className="font-display text-lg text-royal-ivory mb-4">Quick Links</h4>
             <ul className="space-y-2">
               {[
-                { label: 'About Us', href: '#about' },
-                { label: 'Our Products', href: '#products' },
-                { label: 'Quality Process', href: '#quality' },
-                { label: 'Farmer Network', href: '#farmer-network' },
-                { label: 'Gallery', href: '#gallery' },
-                { label: 'Contact', href: '#contact' },
+                { label: 'About Us', href: '/about' },
+                { label: 'Our Products', href: '/products' },
+                { label: 'Quality & Farmer Network', href: '/quality-farmer-network' },
+                { label: 'Gallery, Testimonials & FAQ', href: '/gallery-testimonials-faq' },
+                { label: 'Contact', href: '/contact' },
               ].map((l) => (
                 <li key={l.label}>
-                  <button onClick={() => scrollTo(l.href)} className="text-royal-champagne/60 text-sm hover:text-royal-gold transition-colors duration-300 text-left">
+                  <button onClick={() => navigateTo(l.href)} className="text-royal-champagne/60 text-sm hover:text-royal-gold transition-colors duration-300 text-left">
                     {l.label}
                   </button>
                 </li>
@@ -69,7 +69,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {['Handpicked 3 Suta', 'Handpicked 4 Suta', 'Handpicked 5 Suta', 'Handpicked 6 Suta', 'Normal 4 Suta', 'Normal 5 Suta', 'Bulk Export Grades'].map((p) => (
                 <li key={p}>
-                  <button onClick={() => scrollTo('#products')} className="text-royal-champagne/60 text-sm hover:text-royal-gold transition-colors duration-300 text-left">
+                  <button onClick={() => navigateTo('/products')} className="text-royal-champagne/60 text-sm hover:text-royal-gold transition-colors duration-300 text-left">
                     {p}
                   </button>
                 </li>

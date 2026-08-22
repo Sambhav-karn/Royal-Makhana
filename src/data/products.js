@@ -65,7 +65,7 @@ export const products = [
     color: 'Snow White',
     bestUse: 'Export, Luxury gifting',
     availability: 'Limited Stock',
-    image: '/assets/images/6+Suta.jpeg',
+    image: '/assets/images/6SutaHP.jpeg',
     whiteness: 'Exceptional',
     crunchiness: 'Very High',
     purity: '99.5%',

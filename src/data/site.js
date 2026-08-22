@@ -132,12 +132,9 @@ export const stats = [
 ];
 
 export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Products', href: '#products' },
-  { label: 'Quality', href: '#quality' },
-  { label: 'Farmer Network', href: '#farmer-network' },
-  { label: 'Gallery', href: '#gallery' },
-  { label: 'FAQ', href: '#faq' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Products', href: '/products' },
+  { label: 'Quality & Network', href: '/quality-farmer-network' },
+  { label: 'Gallery & FAQ', href: '/gallery-testimonials-faq' },
+  { label: 'Contact', href: '/contact' },
 ];

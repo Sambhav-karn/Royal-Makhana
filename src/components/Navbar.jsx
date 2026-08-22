@@ -6,7 +6,7 @@ import { navLinks } from '@/data/site';
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState('#home');
+  const [active, setActive] = useState(window.location.pathname);
 
   useEffect(() => {
     let ticking = false;
@@ -24,11 +24,18 @@ export default function Navbar() {
   }, []);
 
   function scrollTo(href) {
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    window.history.pushState({}, '', href);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     setActive(href);
     setMenuOpen(false);
   }
+
+  useEffect(() => {
+    const onRouteChange = () => setActive(window.location.pathname);
+    window.addEventListener('popstate', onRouteChange);
+    return () => window.removeEventListener('popstate', onRouteChange);
+  }, []);
 
   return (
     <>
@@ -48,7 +55,7 @@ export default function Navbar() {
       >
         <div className="max-w-8xl mx-auto px-6 md:px-12 flex items-center justify-between h-18 py-3">
           {/* logo */}
-          <button onClick={() => scrollTo('#home')} className="flex items-center gap-3 group">
+          <button onClick={() => scrollTo('/')} className="flex items-center gap-3 group">
             <img
               src="/assets/images/Royal_Makhana_Logo.png"
               alt="Royal Makhana"
