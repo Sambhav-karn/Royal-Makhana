@@ -82,6 +82,7 @@ export default function Footer() {
             <h4 className="font-display text-lg text-royal-ivory mb-4">Contact</h4>
             <div className="space-y-3 text-sm text-royal-champagne/60">
               <p>📍 GX75+R3P, Bhimnagar - Bathnaha Rd, Bhimnagar, Bihar 854338, India</p>
+              <p>📍 P No. 60, Peeragarhi Village, New Delhi-110087, India</p>
               <p>📞 <a href="tel:+919522300022" className="hover:text-royal-gold transition-colors">+91 95223 00022</a></p>
               <p>📧 <a href="mailto:rsg@royalmakhana.com" className="hover:text-royal-gold transition-colors">rsg@royalmakhana.com</a></p>
               <p className="mt-4 text-royal-champagne/45 text-xs">
