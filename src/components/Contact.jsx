@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Phone, Mail, MessageCircle, MapPin, Send, CheckCircle2, FileText } from 'lucide-react';
+import { Phone, Mail, MessageCircle, MapPin, CheckCircle2, FileText, Handshake } from 'lucide-react';
 import { useInView } from '@/hooks/useInView';
 
 export default function Contact() {
@@ -11,7 +11,10 @@ export default function Contact() {
     phone: '',
     email: '',
     business: '',
+    grade: 'Not Sure / Multiple Grades',
+    partnership: 'Wholesale Purchase',
     requirement: '',
+    quantity: '',
     message: '',
   });
 
@@ -24,7 +27,7 @@ export default function Contact() {
     setSent(true);
     setTimeout(() => {
       setSent(false);
-      setForm({ name: '', phone: '', email: '', business: '', requirement: '', message: '' });
+      setForm({ name: '', phone: '', email: '', business: '', grade: 'Not Sure / Multiple Grades', partnership: 'Wholesale Purchase', quantity: '', message: '' });
     }, 3500);
   }
 
@@ -53,7 +56,7 @@ export default function Contact() {
         <div className="grid lg:grid-cols-5 gap-8">
           {/* form */}
           <motion.div
-            className="lg:col-span-3 glass-card rounded-3xl p-7 md:p-9"
+            className="lg:col-span-3 bg-white rounded-3xl p-7 md:p-9 shadow-2xl"
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
@@ -67,46 +70,45 @@ export default function Contact() {
                 <p className="text-royal-champagne/70">We've received your inquiry and will reach out shortly.</p>
               </div>
             ) : (
-              <form onSubmit={onSubmit} className="space-y-4">
+              <form onSubmit={onSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <Field label="Name" value={form.name} onChange={(v) => update('name', v)} required />
-                  <Field label="Phone" value={form.phone} onChange={(v) => update('phone', v)} required />
+                  <Field label="Contact Name" placeholder="Your Full Name" value={form.name} onChange={(v) => update('name', v)} required />
+                  <Field label="Phone Number" placeholder="e.g. +91 98765 43210" value={form.phone} onChange={(v) => update('phone', v)} type="tel" required />
                 </div>
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <Field label="Email" value={form.email} onChange={(v) => update('email', v)} type="email" />
-                  <Field label="Business Name" value={form.business} onChange={(v) => update('business', v)} />
+                  <Field label="Business Email" placeholder="e.g. buyer@company.com" value={form.email} onChange={(v) => update('email', v)} type="email" required />
+                  <Field label="Company Name" placeholder="Your Registered Business Name" value={form.business} onChange={(v) => update('business', v)} required />
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <SelectField label="Preferred Grade" value={form.grade} onChange={(v) => update('grade', v)} options={['Not Sure / Multiple Grades', '4 Suta', '5 Suta', '6 Suta', '7 Suta']} />
+                  <SelectField label="Partnership Type" value={form.partnership} onChange={(v) => update('partnership', v)} options={['Wholesale Purchase', 'Export Order', 'Retail Supply', 'Hotel / Hospitality', 'Private Label']} />
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <SelectField label="Requirement" value={form.requirement} onChange={(v) => update('requirement', v)} options={['For Domestic', 'For Export']} />
                 </div>
                 <div>
-                  <label className="text-royal-champagne/60 text-xs uppercase tracking-wider mb-2 block">Requirement</label>
-                  <select
-                    value={form.requirement}
-                    onChange={(e) => update('requirement', e.target.value)}
+                  <label className="text-[#171b18] text-base font-bold mb-3 block">Estimated Quantity Required (Monthly/One-time) <span aria-hidden="true">*</span></label>
+                  <input
+                    value={form.quantity}
+                    onChange={(e) => update('quantity', e.target.value)}
                     required
-                    className="w-full bg-transparent border rounded-xl px-4 py-3 text-royal-ivory focus:outline-none focus:border-royal-gold transition-colors"
-                    style={{ borderColor: 'rgba(201,162,75,0.25)' }}
-                  >
-                    <option value="" className="bg-royal-green-deep">Select requirement</option>
-                    <option className="bg-royal-green-deep">Bulk Wholesale</option>
-                    <option className="bg-royal-green-deep">Export Order</option>
-                    <option className="bg-royal-green-deep">Retail Supply</option>
-                    <option className="bg-royal-green-deep">Hotel / Hospitality</option>
-                    <option className="bg-royal-green-deep">Other</option>
-                  </select>
+                    className="form-field"
+                    placeholder="e.g. 500 KG, 2 Tons, etc."
+                  />
                 </div>
                 <div>
-                  <label className="text-royal-champagne/60 text-xs uppercase tracking-wider mb-2 block">Message</label>
+                  <label className="text-[#171b18] text-base font-bold mb-3 block">Inquiry Details / Custom Requirements</label>
                   <textarea
                     value={form.message}
                     onChange={(e) => update('message', e.target.value)}
-                    rows={4}
-                    required
-                    className="w-full bg-transparent border rounded-xl px-4 py-3 text-royal-ivory placeholder-royal-champagne/30 focus:outline-none focus:border-royal-gold transition-colors resize-none"
-                    style={{ borderColor: 'rgba(201,162,75,0.25)' }}
-                    placeholder="Tell us about your requirement..."
+                    rows={5}
+                    className="form-field resize-none"
+                    placeholder="Please describe your sourcing requirements, packaging preferences, and any specific target pricing or certifications needed..."
                   />
                 </div>
-                <button type="submit" className="btn-gold w-full">
-                  Send Inquiry <Send size={16} />
+                <button type="submit" className="w-full rounded-2xl bg-[#16351d] px-5 py-4 text-lg font-bold text-white shadow-[5px_5px_0_#07140a] transition-transform hover:-translate-y-0.5 active:translate-y-0">
+                  <Handshake size={19} className="inline-block mr-3 align-[-3px]" />
+                  Submit Wholesale Inquiry
                 </button>
               </form>
             )}
@@ -123,6 +125,7 @@ export default function Contact() {
             <ContactCard icon={<Phone size={20} />} title="Call Now" value="+91 95223 00022" href="tel:+919522300022" />
             <ContactCard icon={<Mail size={20} />} title="Email" value="rsg@royal-makhana.com" href="mailto:rsg@royal-makhana.com" />
             <ContactCard icon={<MapPin size={20} />} title="Location" value="GX75+R3P, Bhimnagar - Bathnaha Rd, Bhimnagar, Bihar 854338, India" href="https://www.google.com/maps/place/Bhimnagar+-+Bathnaha+Rd,+Bihar+854338/@26.5146,86.9576,817m/data=!3m1!1e3!4m6!3m5!1s0x39ef03bb33ece2af:0x1b77c3a1c73c7500!8m2!3d26.5146316!4d86.9562941!16s%2Fg%2F1ptzm0yhy?hl=en&entry=ttu&g_ep=EgoyMDI2MDgxNy4wIKXMDSoASAFQAw%3D%3D" />
+            <ContactCard icon={<MapPin size={20} />} title="Register Office" value="P No. 60, Peeragarhi Village, New Delhi-110087, India" href="https://maps.app.goo.gl/Ls8xWACBEnEkTJX57" />
             <ContactCard icon={<FileText size={20} />} title="GSTIN" value="07DNTPR2323N1ZA" href="#" />
           </motion.div>
         </div>
@@ -131,18 +134,29 @@ export default function Contact() {
   );
 }
 
-function Field({ label, value, onChange, type = 'text', required }) {
+function Field({ label, placeholder, value, onChange, type = 'text', required }) {
   return (
     <div>
-      <label className="text-royal-champagne/60 text-xs uppercase tracking-wider mb-2 block">{label}</label>
+      <label className="text-[#171b18] text-base font-bold mb-3 block">{label} {required && <span aria-hidden="true">*</span>}</label>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        className="w-full bg-transparent border rounded-xl px-4 py-3 text-royal-ivory placeholder-royal-champagne/30 focus:outline-none focus:border-royal-gold transition-colors"
-        style={{ borderColor: 'rgba(201,162,75,0.25)' }}
+        placeholder={placeholder}
+        className="form-field"
       />
+    </div>
+  );
+}
+
+function SelectField({ label, value, onChange, options }) {
+  return (
+    <div>
+      <label className="text-[#171b18] text-base font-bold mb-3 block">{label}</label>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="form-field appearance-auto">
+        {options.map((option) => <option key={option}>{option}</option>)}
+      </select>
     </div>
   );
 }

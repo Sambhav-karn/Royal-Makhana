@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, X, Package, Droplet, Calendar, Box, Layers, Award } from 'lucide-react';
+import { ArrowRight, X, Package, Droplet, Calendar, Box, Layers, Award, Ruler } from 'lucide-react';
 import { products } from '@/data/products';
 import { useInView } from '@/hooks/useInView';
 
@@ -122,6 +122,97 @@ export default function Products() {
             <TiltCard key={p.id} product={p} index={i} inView={inView} onOpen={() => setSelected(p)} />
           ))}
         </div>
+
+        <motion.div
+          className="mt-16 overflow-hidden rounded-3xl border border-royal-gold/25 bg-[#102f24] shadow-2xl"
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.2 }}
+        >
+          <div className="grid lg:grid-cols-[0.85fr_1.5fr]">
+            <div className="relative flex flex-col justify-center overflow-hidden p-7 md:p-10" style={{ background: 'linear-gradient(135deg,#C9A24B,#E6C97A)' }}>
+              <div className="absolute -right-10 -bottom-12 text-[#0B3D2E]/10">
+                <Ruler size={190} strokeWidth={1} />
+              </div>
+              <div className="relative">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#0B3D2E] text-[#E6C97A]">
+                  <Ruler size={24} />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0B3D2E]/70">Understanding Makhana Grades</p>
+                <h3 className="mt-3 font-display text-3xl text-[#0B3D2E] md:text-4xl">What is <em>Suta</em>?</h3>
+                <div className="mt-7 inline-flex items-baseline gap-2 rounded-2xl bg-[#0B3D2E] px-5 py-4 text-white shadow-lg">
+                  <span className="font-display text-3xl text-[#E6C97A]">1 Suta</span>
+                  <span className="text-lg text-white/70">=</span>
+                  <span className="text-xl font-bold">3.17 mm</span>
+                </div>
+              </div>
+            </div>
+            <div className="p-7 md:p-10">
+              <p className="text-sm leading-7 text-royal-ivory/85 md:text-base">
+                <strong className="text-royal-gold-light">Suta</strong> is a traditional grading system used in the makhana industry to classify popped makhana according to its size. Higher Suta generally means a larger-sized makhana.
+              </p>
+              <div className="my-6 h-px bg-royal-gold/20" />
+              <h4 className="font-display text-2xl text-royal-ivory">Actual Meaning of Suta</h4>
+              <p className="mt-2 text-sm leading-7 text-royal-ivory/80">
+                The word “Suta” refers to a traditional size measurement used in the makhana trade, particularly in the Mithila region, Bihar. It is not an internationally standardized unit, so commercial grading may vary slightly depending on the sieve and grading standards used.
+              </p>
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {[['3 Suta', '≈ 9.5 mm'], ['4 Suta', '≈ 12.7 mm'], ['5 Suta', '≈ 15.9 mm'], ['6 Suta', '≈ 19.0 mm']].map(([grade, size]) => (
+                  <div key={grade} className="rounded-xl border border-royal-gold/20 bg-white/5 px-3 py-3 text-center">
+                    <p className="text-sm font-semibold text-royal-gold-light">{grade}</p>
+                    <p className="mt-1 text-xs text-royal-ivory/75">{size}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="mt-8 overflow-hidden rounded-3xl border border-royal-gold/25 bg-[#102f24] shadow-2xl"
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.35 }}
+        >
+          <div className="border-b border-royal-gold/20 bg-gradient-to-r from-[#174b35] to-[#102f24] px-7 py-6 md:px-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-royal-gold-light">Quality Parameter</p>
+            <h3 className="mt-2 font-display text-3xl text-royal-ivory md:text-4xl">What is Moisture Percentage in Makhana?</h3>
+          </div>
+          <div className="grid gap-8 p-7 md:p-10 lg:grid-cols-[1fr_1.1fr]">
+            <div>
+              <p className="text-sm leading-7 text-royal-ivory/85 md:text-base">
+                <strong className="text-royal-gold-light">Moisture percentage</strong> means the amount of water present inside makhana, expressed as a percentage of its total weight. Excessive moisture can reduce shelf life and cause softness, loss of crunch, fungal or microbial growth, and spoilage.
+              </p>
+              <div className="mt-6 rounded-2xl border border-royal-gold/30 bg-[#071f16] p-5 shadow-inner">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-royal-gold-light">Moisture Formula</p>
+                <p className="font-display text-xl leading-relaxed text-white md:text-2xl">
+                  Moisture % = <span className="text-royal-gold-light">(Weight of water lost during drying</span><br className="hidden md:block" />
+                  <span className="text-royal-gold-light">÷ Original sample weight) × 100</span>
+                </p>
+              </div>
+              <p className="mt-4 text-sm leading-6 text-royal-ivory/75">
+                For example, if 100 g becomes 95 g after proper drying, the 5 g weight loss represents <strong className="text-royal-gold-light">5% moisture</strong>.
+              </p>
+            </div>
+            <div>
+              <h4 className="font-display text-2xl text-royal-ivory">How to Achieve Low Moisture?</h4>
+              <p className="mt-3 text-sm leading-7 text-royal-ivory/80 md:text-base">
+                Properly dry the makhana after processing, then cool it in a clean, low-humidity environment before packing. Controlled hot-air drying or dehydration removes excess moisture without unnecessarily heating or damaging the product.
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                {['Controlled drying', 'Clean cooling', 'Moisture-barrier packing'].map((step, index) => (
+                  <div key={step} className="rounded-xl border border-royal-gold/20 bg-white/5 px-4 py-4">
+                    <span className="font-display text-2xl text-royal-gold-light">0{index + 1}</span>
+                    <p className="mt-2 text-sm font-medium text-royal-ivory">{step}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-5 text-xs leading-6 text-royal-ivory/65">
+                The target moisture should be established according to product specifications and validated by testing. Over-drying can also affect texture and yield. Commercial quality control commonly uses a moisture meter or oven-drying method.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
 
       {selected && (
