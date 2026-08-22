@@ -19,13 +19,6 @@ function TiltCard({ product, onOpen, index, inView }) {
   function onLeave() { setTilt({ rx: 0, ry: 0 }); }
 
   const showHandpickedBadge = product.category === 'Handpicked' && ['5 Suta', '6 Suta', '6+ Suta'].includes(product.grade);
-  const diameter = product.size || ({
-    '3 Suta': '10mm - 12mm',
-    '4 Suta': '13mm - 15mm',
-    '5 Suta': '16mm - 19mm',
-    '6 Suta': '20mm - 23mm',
-    '6+ Suta': '24mm - 28mm',
-  }[product.grade] || 'Size varies');
 
   return (
     <motion.div
@@ -36,6 +29,7 @@ function TiltCard({ product, onOpen, index, inView }) {
       className="relative overflow-hidden rounded-[2rem] border border-[#9b9d96] bg-[#fbfcf8] cursor-pointer group shadow-[10px_10px_0_#111614]"
       style={{
         transform: `perspective(800px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+        zIndex: index + 1,
         transition: 'transform 0.18s ease-out',
         willChange: 'transform',
       }}
@@ -57,13 +51,12 @@ function TiltCard({ product, onOpen, index, inView }) {
           <h3 className="font-display text-3xl font-bold text-[#101613] md:text-4xl">{product.grade}</h3>
           {showHandpickedBadge && <span className="rounded-full border border-[#9b8b6b] bg-[#eee5d2] px-3 py-1 text-xs font-bold text-[#273025]">Handpicked</span>}
         </div>
-        <p className="mt-3 inline-block w-fit rounded-md bg-[#f0f1ee] px-3 py-1 text-base font-bold text-[#565b57]">Diameter: ~{diameter}</p>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[#626964]">
           {product.grade} makhana is selected for its {product.texture.toLowerCase()} texture and {product.color.toLowerCase()} appearance. Ideal for {product.bestUse.toLowerCase()} with {product.purity} purity and {product.moisture} moisture.
         </p>
       </div>
       <div className="border-t border-[#d5d8d1] p-6 md:p-8 lg:border-l lg:border-t-0">
-        <h4 className="text-lg font-extrabold uppercase text-[#d88428]">Ideal B2B Applications</h4>
+        <h4 className="text-lg font-extrabold uppercase text-[#d88428]">Applications</h4>
         <ul className="mt-4 space-y-3">
           {product.applications.map((application) => (
             <li key={application} className="flex items-start gap-2 text-base leading-6 text-[#242925]">
@@ -86,13 +79,17 @@ export default function Products() {
   const [filter, setFilter] = useState('All');
   const [selected, setSelected] = useState(null);
 
+  const gradeOrder = { '3 Suta': 3, '4 Suta': 4, '5 Suta': 5, '6 Suta': 6, '6+ Suta': 7 };
   const visibleProducts = products.filter((product) => (
     product.category === 'Normal' || ['5 Suta', '6 Suta', '6+ Suta'].includes(product.grade)
+  )).sort((first, second) => (
+    (first.category === second.category ? 0 : first.category === 'Normal' ? -1 : 1)
+    || gradeOrder[first.grade] - gradeOrder[second.grade]
   ));
   const filtered = filter === 'All' ? visibleProducts : visibleProducts.filter((p) => p.category === filter);
 
   return (
-    <section id="products" ref={ref} className="relative section-pad" style={{ background: 'linear-gradient(180deg,#F7F4EC 0%,#EEF3ED 100%)' }}>
+    <section id="products" ref={ref} className="relative section-pad" style={{ background: 'linear-gradient(180deg,#07241B 0%,#0A0A0A 100%)' }}>
       <div className="max-w-7xl mx-auto">
         <motion.div
           className="text-center mb-10"
@@ -128,7 +125,9 @@ export default function Products() {
 
         <div className="grid gap-8">
           {filtered.map((p, i) => (
-            <TiltCard key={p.id} product={p} index={i} inView={inView} onOpen={() => setSelected(p)} />
+            <div key={p.id} className="sticky top-24" style={{ zIndex: i + 1 }}>
+              <TiltCard product={p} index={i} inView={inView} onOpen={() => setSelected(p)} />
+            </div>
           ))}
         </div>
 
@@ -253,7 +252,7 @@ export default function Products() {
                   {selected.category}
                 </span>
                 <h3 className="font-display text-4xl text-royal-ivory mt-3">{selected.grade}</h3>
-                <p className="text-royal-champagne/70 text-sm mt-1">{selected.size || ({ '3 Suta': '10mm - 12mm', '4 Suta': '13mm - 15mm', '5 Suta': '16mm - 19mm', '6 Suta': '20mm - 23mm', '6+ Suta': '24mm - 28mm' }[selected.grade] || 'Size varies')} • {selected.color}</p>
+                <p className="text-royal-champagne/70 text-sm mt-1">{selected.color}</p>
 
                 <div className="grid grid-cols-2 gap-3 mt-6 text-sm">
                   <Spec icon={<Award size={14} />} label="Purity" value={selected.purity} />
