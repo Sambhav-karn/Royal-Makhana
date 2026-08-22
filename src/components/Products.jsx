@@ -4,6 +4,49 @@ import { ArrowRight, X, Package, Droplet, Calendar, Box, Layers, Award, Ruler, C
 import { products } from '@/data/products';
 import { useInView } from '@/hooks/useInView';
 
+const productCopy = {
+  'Normal-3 Suta': {
+    badge: 'Standard', diameter: '10mm - 12mm',
+    description: 'A dependable everyday grade with a crisp bite and clean off-white appearance. Well suited for bulk processing, snack mixes, flour, and value-focused food products.',
+    applications: ['Bulk snack manufacturing', 'Makhana flour production', 'Everyday retail packs', 'Wholesale distribution'],
+  },
+  'Normal-4 Suta': {
+    badge: 'Select', diameter: '13mm - 15mm',
+    description: 'A balanced mid-size grade with a crisp texture and consistent shape. Chosen by snack makers looking for dependable quality at an efficient commercial price.',
+    applications: ['Private label packaging', 'Quality retail chains', 'Gourmet snack production', 'Wholesale distribution'],
+  },
+  'Normal-5 Suta': {
+    badge: 'Large', diameter: '16mm - 19mm',
+    description: 'A larger, cleaner grade with a satisfying crunch and attractive ivory-white finish. It gives retail and food brands a premium shelf appearance with reliable bulk supply.',
+    applications: ['Premium retail packs', 'Corporate food hampers', 'High-quality snack ranges', 'Export-ready batches'],
+  },
+  'Normal-6 Suta': {
+    badge: 'Jumbo', diameter: '20mm - 23mm',
+    description: 'A jumbo-sized grade with plump kernels, bright appearance, and a strong crunchy bite. Its generous size makes it a standout choice for premium commercial applications.',
+    applications: ['Premium export packaging', 'Luxury gifting hampers', 'Gourmet organic stores', 'Premium brand portfolios'],
+  },
+  'Normal-6+ Suta': {
+    badge: 'King Jumbo', diameter: '24mm - 28mm',
+    description: 'The largest normal grade, offering impressive size and a plump, crisp texture. Ideal for brands seeking a premium visual presence and consistent jumbo supply.',
+    applications: ['Elite gourmet packaging', 'Luxury retail collections', 'Premium gifting programs', 'Selective export markets'],
+  },
+  'Handpicked-5 Suta': {
+    badge: 'Large / Premium', diameter: '16mm - 19mm',
+    description: 'A premium handpicked grade valued for its uniform round shape, clean finish, and substantial size. It delivers a satisfying texture and an elevated shelf appearance.',
+    applications: ['Premium D2C retail packs', 'Corporate luxury hampers', 'High-quality snack ranges', 'Selective export batches'],
+  },
+  'Handpicked-6 Suta': {
+    badge: 'Jumbo', diameter: '20mm - 23mm',
+    description: 'The largest standard popped kernels, carefully selected for their round, fluffy shape and bright finish. With minimal dust and shells, this grade is made for premium applications.',
+    applications: ['Prime export packaging', 'Luxury gifting and weddings', 'Gourmet organic stores', 'High-margin brand portfolios'],
+  },
+  'Handpicked-6+ Suta': {
+    badge: 'King Jumbo', diameter: '24mm+',
+    description: 'Known as the King of Makhana, this handpicked grade represents the peak of popping quality. Double-sorted and exceptionally rare, these massive kernels are made for the finest brands.',
+    applications: ['Elite gourmet export packaging', 'Ultra-premium luxury gifts', 'Artisanal organic retail', 'Top-tier private labels'],
+  },
+};
+
 function TiltCard({ product, onOpen, index, inView }) {
   const ref = useRef(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -19,6 +62,7 @@ function TiltCard({ product, onOpen, index, inView }) {
   function onLeave() { setTilt({ rx: 0, ry: 0 }); }
 
   const showHandpickedBadge = product.category === 'Handpicked' && ['5 Suta', '6 Suta', '6+ Suta'].includes(product.grade);
+  const copy = productCopy[`${product.category}-${product.grade}`];
 
   return (
     <motion.div
@@ -49,16 +93,17 @@ function TiltCard({ product, onOpen, index, inView }) {
       <div className="flex flex-col justify-center p-6 md:p-8">
         <div className="flex flex-wrap items-center gap-3">
           <h3 className="font-display text-3xl font-bold text-[#101613] md:text-4xl">{product.grade}</h3>
-          {showHandpickedBadge && <span className="rounded-full border border-[#9b8b6b] bg-[#eee5d2] px-3 py-1 text-xs font-bold text-[#273025]">Handpicked</span>}
+          <span className="rounded-full border border-[#9b8b6b] bg-[#eee5d2] px-3 py-1 text-xs font-bold text-[#273025]">{showHandpickedBadge ? `Handpicked • ${copy.badge}` : copy.badge}</span>
         </div>
+        <p className="mt-3 inline-block w-fit rounded-md bg-[#f0f1ee] px-3 py-1 text-base font-bold text-[#565b57]">Diameter: ~{copy.diameter}</p>
         <p className="mt-5 max-w-2xl text-base leading-7 text-[#626964]">
-          {product.grade} makhana is selected for its {product.texture.toLowerCase()} texture and {product.color.toLowerCase()} appearance. Ideal for {product.bestUse.toLowerCase()} with {product.purity} purity and {product.moisture} moisture.
+          {copy.description}
         </p>
       </div>
       <div className="border-t border-[#d5d8d1] p-6 md:p-8 lg:border-l lg:border-t-0">
         <h4 className="text-lg font-extrabold uppercase text-[#d88428]">Applications</h4>
         <ul className="mt-4 space-y-3">
-          {product.applications.map((application) => (
+          {copy.applications.map((application) => (
             <li key={application} className="flex items-start gap-2 text-base leading-6 text-[#242925]">
               <CheckCircle2 size={18} className="mt-1 shrink-0 text-[#7cae3d]" fill="currentColor" stroke="#fbfcf8" />
               <span>{application}</span>

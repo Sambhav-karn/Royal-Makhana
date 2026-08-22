@@ -9,6 +9,7 @@ import WhyChoose from '@/components/WhyChoose';
 import FarmerNetwork from '@/components/FarmerNetwork';
 import QualityProcess from '@/components/QualityProcess';
 import Gallery from '@/components/Gallery';
+import VideoGallery from '@/components/VideoGallery';
 import Testimonials from '@/components/Testimonials';
 import FAQ from '@/components/FAQ';
 import Contact from '@/components/Contact';
@@ -47,6 +48,7 @@ export default function App() {
     </>,
     '/gallery-testimonials-faq': <>
       <Gallery />
+      <VideoGallery />
       <Testimonials />
       <FAQ />
     </>,
@@ -67,16 +69,19 @@ export default function App() {
     </>,
     '/gallery': <>
       <Gallery />
+      <VideoGallery />
       <Testimonials />
       <FAQ />
     </>,
     '/testimonials': <>
       <Gallery />
+      <VideoGallery />
       <Testimonials />
       <FAQ />
     </>,
     '/faq': <>
       <Gallery />
+      <VideoGallery />
       <Testimonials />
       <FAQ />
     </>,

@@ -1,21 +1,22 @@
 export const galleryImages = [
   // Indian farmers / Bihar agriculture
-  { src: '/assets/images/Hero1.png', alt: 'Young farmer harvesting in Bihar paddy field', tag: 'Farm' },
-  { src: '/assets/images/Gallery1.jpeg', alt: 'Women in vibrant attire working in lush fields, Uttar Pradesh', tag: 'Farmers' },
-  { src: 'https://images.pexels.com/photos/11070641/pexels-photo-11070641.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Indian women harvesting rice, traditional farming', tag: 'Harvest' },
-  { src: 'https://images.pexels.com/photos/11688197/pexels-photo-11688197.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Men harvesting crops in a foggy field', tag: 'Harvest' },
+  { src: '/assets/images/3Suta.jpeg', alt: '3 Suta Makhana', tag: 'Farm' },
+  { src: '/assets/images/4Suta.jpeg', alt: '4 Suta Makhana', tag: 'Farmers' },
+  { src: '/assets/images/4SutaHP.jpeg', alt: '4 Suta Makhana Handpicked', tag: 'Harvest' },
+  { src: '/assets/images/5Suta.jpeg', alt: '5 Suta Makhana', tag: 'Harvest' },
   // Lotus pond — India
-  { src: 'https://images.pexels.com/photos/19224053/pexels-photo-19224053.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Pink lotus in serene pond, Ganpatpura India', tag: 'Pond' },
-  { src: 'https://images.pexels.com/photos/19224052/pexels-photo-19224052.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Vibrant pink lotus blooming, Ganpatpura India', tag: 'Pond' },
-  { src: 'https://images.pexels.com/photos/35776179/pexels-photo-35776179.jpeg?auto=compress&cs=tinysrgb&h=650&w=940', alt: 'Man in pond holding freshly harvested lotus', tag: 'Harvest' },
+  { src: '/assets/images/5SutaHP.jpeg', alt: '5 Suta Makhana Handpicked', tag: 'Pond' },
+  { src: '/assets/images/6+Suta.jpeg', alt: '6+ Suta Makhana', tag: 'Pond' },
+  { src: '/assets/images/6+SutaHP.jpeg', alt: '6+ Suta Makhana Handpicked', tag: 'Harvest' },
   // Processing / sorting (Indian factory workers)
-  { src: '/assets/images/sorting1.png', alt: 'Textile worker sorting in a South Asian factory', tag: 'Sorting' },
-  { src: '/assets/images/sorting2.png', alt: 'Women in uniforms handling materials in Indian warehouse', tag: 'Processing' },
+  
+  { src: '/assets/images/Suta.jpeg', alt: 'Makhana', tag: 'Processing' },
   // Makhana product
-  { src: '/assets/images/Hero2.png', alt: 'Bowl of premium puffed lotus seeds', tag: 'Premium Makhana' },
+  { src: '/assets/images/6Suta.jpeg', alt: '6 Suta Makhana', tag: 'Premium Makhana' },
+  { src: '/assets/images/sorting2.png', alt: 'Textile worker sorting in a South Asian factory', tag: 'Sorting' },
   // Warehouse / logistics
-  { src: '/assets/images/Store.png', alt: 'Workers handling packages in spacious warehouse', tag: 'Warehouse' },
-  { src: '/assets/images/Hero3.png', alt: 'South Asian farmer in dry field, rural India', tag: 'Farm' },
+  { src: '/assets/images/Store.png', alt: 'warehouse', tag: 'Warehouse' },
+  { src: '/assets/images/6SutaHP.jpeg', alt: '6 Suta Makhana Handpicked', tag: 'Farm' },
 ];
 
 export const testimonials = [
