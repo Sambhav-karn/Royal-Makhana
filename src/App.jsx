@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import USPSection from '@/components/USPSection';
 import About from '@/components/About';
+import Certificates from '@/components/Certificates';
 import Products from '@/components/Products';
 import WhyChoose from '@/components/WhyChoose';
 import FarmerNetwork from '@/components/FarmerNetwork';
@@ -99,6 +100,7 @@ export default function App() {
               <Hero onNavigate={navigateTo} />
               <USPSection />
               <About />
+              <Certificates />
             </>
           ) : page}
           <Footer />

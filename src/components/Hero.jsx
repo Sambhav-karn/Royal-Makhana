@@ -9,6 +9,22 @@ const heroImages = [
   '/assets/images/Hero2.png',
   'https://images.pexels.com/photos/35776179/pexels-photo-35776179.jpeg?auto=compress&cs=tinysrgb&h=900&w=1600',
 ];
+const words1 = ["Get", "Ready! 🚀", "Something", "BIG", "is", "coming."];
+const words2 = ["Our", "brand", "is", "launching", "very", "soon!"];
+
+const wordVariants = {
+  hidden: {
+    opacity: 0,
+    y: 15,
+    filter: "blur(5px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+  },
+};
+
 
 export default function Hero({ onNavigate }) {
   const [idx, setIdx] = useState(0);
@@ -76,6 +92,47 @@ export default function Hero({ onNavigate }) {
 
       {/* content — one-time entrance animations only */}
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+        <motion.p
+          className="text-white font-bold text-xs md:text-xl tracking-widest2 uppercase mb-5"
+        >
+          {words1.map((word, index) => (
+            <motion.span
+              key={index}
+              className="inline-block mr-2"
+              variants={wordVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{
+                duration: 1,
+                delay: index * 0.25,
+                repeat: Infinity,
+                repeatDelay: 1.5,
+              }}
+            >
+              {word}
+            </motion.span>
+          ))}
+
+          <br />
+
+          {words2.map((word, index) => (
+            <motion.span
+              key={index}
+              className="inline-block mr-2"
+              variants={wordVariants}
+              initial="hidden"
+              animate="visible"
+              transition={{
+                duration: 1,
+                delay: (index + words1.length) * 0.25,
+                repeat: Infinity,
+                repeatDelay: 1.5,
+              }}
+            >
+              {word}
+            </motion.span>
+          ))}
+        </motion.p>
         <motion.p
           className="text-royal-champagne text-xs md:text-sm tracking-widest2 uppercase mb-5"
           initial={{ opacity: 0, y: 16 }}

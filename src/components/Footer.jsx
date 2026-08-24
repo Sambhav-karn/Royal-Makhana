@@ -30,13 +30,13 @@ export default function Footer() {
             </p>
             <div className="flex gap-3">
               {[
-                { icon: <Instagram size={16} />, href: '#' },
-                { icon: <Facebook size={16} />, href: '#' },
-                { icon: <Twitter size={16} />, href: '#' },
+                { icon: <Instagram size={16} />, href: 'https://www.instagram.com/royalmakhana_/' },
+                { icon: <Facebook size={16} />, href: 'https://www.facebook.com/profile.php?id=61593587764777' },
+                // { icon: <Twitter size={16} />, href: '#' },
                 { icon: <Youtube size={16} />, href: '#' },
                 { icon: <Linkedin size={16} />, href: '#' },
               ].map(({ icon, href }, i) => (
-                <a key={i} href={href} className="w-9 h-9 rounded-full glass-card flex items-center justify-center text-royal-champagne/60 hover:text-royal-gold hover:border-royal-gold/50 transition-all duration-300">
+                <a key={i} href={href} target="_blank" className="w-9 h-9 rounded-full glass-card flex items-center justify-center text-royal-champagne/60 hover:text-royal-gold hover:border-royal-gold/50 transition-all duration-300">
                   {icon}
                 </a>
               ))}

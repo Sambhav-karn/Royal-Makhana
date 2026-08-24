@@ -19,13 +19,13 @@ const videos = [
   {
     src: '/assets/images/SampleKerala.mp4',
     poster: '/assets/images/Hero2.png',
-    title: 'Sample Makhana to Kerala',
+    title: 'Sample Packing to Kerala',
     caption: 'Our premium makhana being shipped to Kerala for quality testing and sampling.',
   },
   {
     src: '/assets/images/SampleMumbai.mp4',
     poster: '/assets/images/Hero2.png',
-    title: 'Sample Makhana to Mumbai',
+    title: 'Sample Packing to Mumbai',
     caption: 'Our premium makhana being shipped to Mumbai for quality testing and sampling.',
   },
   {
@@ -70,6 +70,9 @@ export default function VideoGallery() {
                 <video
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   controls
+                  controlsList="nodownload noplaybackrate"
+                  disablePictureInPicture
+                  onContextMenu={(event) => event.preventDefault()}
                   preload="metadata"
                   poster={video.poster}
                 >
