@@ -27,7 +27,7 @@ function CertificateCard({ certificate }) {
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center text-[#1b4933]">
             <FileCheck2 size={42} className="mb-3 text-[#c9a24b]" />
             <span className="font-display text-2xl font-semibold">{certificate.shortName}</span>
-            <span className="mt-1 text-xs uppercase tracking-wider text-[#597263]">Add certificate image</span>
+            <span className="mt-1 text-xs uppercase tracking-wider text-[#597263]">Error</span>
           </div>
         )}
       </div>
