@@ -17,6 +17,12 @@ const videos = [
     caption: 'Cleaning, sorting, and quality checks at every stage.',
   },
   {
+    src: '/assets/images/Sorting1.mp4',
+    poster: '/assets/images/Hero1.png',
+    title: 'Carefully Processed',
+    caption: 'Cleaning, sorting, and quality checks at every stage.',
+  },
+  {
     src: '/assets/images/SampleKerala.mp4',
     poster: '/assets/images/Hero2.png',
     title: 'Sample Packing to Kerala',
@@ -29,10 +35,10 @@ const videos = [
     caption: 'Our premium makhana being shipped to Mumbai for quality testing and sampling.',
   },
   {
-    src: '/assets/images/Sorting1.mp4',
-    poster: '/assets/images/Hero1.png',
-    title: 'Carefully Processed',
-    caption: 'Cleaning, sorting, and quality checks at every stage.',
+    src: '/assets/images/SampleMP.mp4',
+    poster: '/assets/images/Hero2.png',
+    title: 'Sample Packing to Madhya Pradesh',
+    caption: 'Our premium makhana being shipped to Madhya Pradesh for quality testing and sampling.',
   },
 ];
 
