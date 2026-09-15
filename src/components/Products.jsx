@@ -95,7 +95,7 @@ function TiltCard({ product, onOpen, index, inView }) {
           <h3 className="font-display text-3xl font-bold text-[#101613] md:text-4xl">{product.grade}</h3>
           <span className="rounded-full border border-[#9b8b6b] bg-[#eee5d2] px-3 py-1 text-xs font-bold text-[#273025]">{showHandpickedBadge ? `Handpicked • ${copy.badge}` : copy.badge}</span>
         </div>
-        <p className="mt-3 inline-block w-fit rounded-md bg-[#f0f1ee] px-3 py-1 text-base font-bold text-[#565b57]">Diameter: ~{copy.diameter}</p>
+        {/* <p className="mt-3 inline-block w-fit rounded-md bg-[#f0f1ee] px-3 py-1 text-base font-bold text-[#565b57]">Diameter: ~{copy.diameter}</p> */}
         <p className="mt-5 max-w-2xl text-base leading-7 text-[#626964]">
           {copy.description}
         </p>
